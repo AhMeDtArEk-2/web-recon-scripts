@@ -1,0 +1,9 @@
+import requests
+
+s = requests.Session()
+
+s.get("https://httpbin.org/cookies/set?user=ahmed&role=student")
+r = s.get("https://httpbin.org/cookies")
+
+print(r.text)
+print(s.cookies.get_dict())

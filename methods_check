@@ -1,0 +1,42 @@
+
+import requests
+
+def check_methods(url):
+    try:
+        r = requests.options(url, timeout=10)
+    except requests.RequestException as e:
+        print(f"error: {e}")
+        return
+
+    allow = r.headers.get("Allow", "not listed")
+    print(f"\n{url}")
+    print(f"  status: {r.status_code}")
+    print(f"  Allow : {allow}")
+
+for u in ["https://httpbin.org", "https://github.com"]:
+    check_methods(u)
+
+# ============================================================
+# methods_check.py
+# ------------------------------------------------------------
+# الهدف:
+#   يشوف السيرفر مسموح له بإيه من الأفعال (GET, POST, PUT...)
+#
+# الدرس المستفاد:
+#   الـ Allow header بيقولك الأفعال المسموحة على المسار ده.
+#   لو لقيت PUT أو DELETE أو TRACE مفتوحين على موقع مش المفروض،
+#   ده finding حقيقي بيتكتب في التقرير.
+#
+# بايثون:
+#   import     -> بيجيب مكتبة جاهزة عشان تستخدمها
+#   def        -> بتعرّف دالة. بتكتبها مرة وتناديها قد ما تحب
+#   (url)      -> الباراميتر، القيمة اللي بتدخل للدالة
+#   try/except -> لو حصل خطأ، البرنامج ميقفش، بيمسك الخطأ ويكمّل
+#   return     -> بيوقف الدالة على طول ويخرج منها
+#   .get("Allow", "not listed")
+#              -> بيجيب قيمة من dict. لو المفتاح مش موجود،
+#                 بيرجّع "not listed" بدل ما يضرب خطأ
+#   f"..."     -> f-string، بتحط قيمة متغير جوه النص
+#   for u in [...]  -> بيلف على كل عنصر في الليستة
+#   r.status_code   -> بتنادي خاصية جوه الكائن بـ dot
+# ============================================================
